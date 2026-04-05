@@ -14,20 +14,18 @@ class StoryDataset:
     def __getitem__(self, idx):
 
         story = self.stories[idx]
-
-        # convert story → tokens
         tokens = self.tokenizer.encode(story)
 
-        # truncate if too long
         if len(tokens) > self.max_len:
             tokens = tokens[:self.max_len]
 
-        # pad if too short
         if len(tokens) < self.max_len:
-            tokens = tokens + [0] * (self.max_len - len(tokens))
+            pad_count = self.max_len - len(tokens)
+            tokens = tokens + [self.tokenizer.eot_token] * pad_count
 
         return np.array(tokens, dtype=np.int32)
-    
+
+
 def create_gpt_batch(batch_tokens):
 
     inputs = batch_tokens[:, :-1]

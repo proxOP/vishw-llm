@@ -10,3 +10,4 @@ print("Tokenizer vocab size:", tiktoken.get_encoding("gpt2").n_vocab)
 
 
 #Random test for github
+print("Random test message")
