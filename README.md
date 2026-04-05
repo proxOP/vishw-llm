@@ -23,14 +23,16 @@ Vishw-LLM is a compact GPT-style language model built with JAX and Flax NNX.
 
 ## Training
 
+Assumes the virtual environment is already activated.
+
 ```bash
-venv\Scripts\python.exe main.py --steps 1000 --batch-size 6 --max-stories 4000 --eval-every 100 --val-batches 8 --checkpoint-dir checkpoints\latest
+python main.py --steps 1000 --batch-size 6 --max-stories 4000 --eval-every 100 --val-batches 8 --checkpoint-dir checkpoints\latest
 ```
 
 Disable the progress bar:
 
 ```bash
-venv\Scripts\python.exe main.py --steps 1000 --batch-size 6 --max-stories 4000 --eval-every 100 --val-batches 8 --checkpoint-dir checkpoints\latest --no-progress-bar
+python main.py --steps 1000 --batch-size 6 --max-stories 4000 --eval-every 100 --val-batches 8 --checkpoint-dir checkpoints\latest --no-progress-bar
 ```
 
 Common flags:
@@ -57,13 +59,13 @@ Common flags:
 From the best checkpoint:
 
 ```bash
-venv\Scripts\python.exe inference\generate.py --checkpoint-dir checkpoints\latest\best --prompt "Once upon a time" --max-new-tokens 80
+python inference\generate.py --checkpoint-dir checkpoints\latest\best --prompt "Once upon a time" --max-new-tokens 80
 ```
 
 From the final checkpoint:
 
 ```bash
-venv\Scripts\python.exe inference\generate.py --checkpoint-dir checkpoints\latest --prompt "Once upon a time" --max-new-tokens 80
+python inference\generate.py --checkpoint-dir checkpoints\latest --prompt "Once upon a time" --max-new-tokens 80
 ```
 
 ## Checkpoints
